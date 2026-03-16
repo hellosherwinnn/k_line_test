@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    @apply h-full overflow-hidden bg-slate-950;
+  }
+
+  body {
+    @apply m-0 h-full overflow-hidden bg-slate-950 font-body text-slate-100;
+    background-image:
+      radial-gradient(circle at top left, rgba(209, 173, 116, 0.18), transparent 24%),
+      radial-gradient(circle at top right, rgba(111, 125, 88, 0.16), transparent 22%),
+      radial-gradient(circle at bottom center, rgba(131, 181, 161, 0.12), transparent 28%),
+      linear-gradient(180deg, #0a0d12 0%, #11161d 46%, #0b1016 100%);
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgba(209, 173, 116, 0.32);
+    color: #f8fafc;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border border-white/10 bg-white/[0.06] shadow-glass backdrop-blur-2xl;
+  }
+
+  .glow-stroke {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 0 1px rgba(209, 173, 116, 0.08),
+      0 18px 60px rgba(8, 11, 16, 0.46);
+  }
+
+  .soft-grid {
+    background-image:
+      linear-gradient(to right, rgba(209, 173, 116, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(209, 173, 116, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .shimmer-bar {
+    background-image: linear-gradient(
+      90deg,
+      rgba(209, 173, 116, 0.1) 0%,
+      rgba(248, 231, 199, 0.22) 50%,
+      rgba(131, 181, 161, 0.12) 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .text-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+}
